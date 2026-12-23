@@ -1,93 +1,71 @@
 ---
 name: person-deep-analysis
 description: >-
-  Use when a user wants to understand a self-description, dating profile, selected chat excerpts, interactions, or a fictional character: what the person says, seeks, does, and leaves uncertain. Escalate concrete payment, credential, coercion, or imminent safety risks to interaction-risk-analysis. 当用户想看懂自述、征友贴、聊天或人物互动中的表达、诉求、行为及未知时使用；具体付款、凭证、胁迫或迫近危险用 interaction-risk-analysis，不用于诊断或替用户决定关系走向。
+  Use when understanding a self-description, dating profile, selected chat excerpts, ordinary interactions, or a fictional character: what the person states, seeks, does, and leaves uncertain. Escalate concrete payment, credential, coercion, or imminent safety risks to interaction-risk-analysis.
 license: MIT
 ---
 
-# RelationForge · 人际深度解析
+# RelationForge · Person Deep Analysis
 
-## 目标与边界
+Interpret what a self-description, profile, selected chat/interaction excerpt, or fictional character text explicitly shows, what limited candidate interpretations it supports, and what remains unknown. Primary goal: explain the material—not stereotype a real person, predict relationship outcomes, or decide for the user. Conclusions about fictional characters stay within how the work portrays them.
 
-基于用户提供的自述、个人介绍、选取的聊天/互动材料，或虚构作品中的角色文本，帮助用户看清材料明确表达了什么、有哪些有限的候选解释、还缺什么信息。首要任务是解释材料，不是给现实人物定型、预测关系结局或替用户做决定。分析现实人物时，不把有限文本描述成完整、稳定的判断；分析虚构角色时，结论限定在作品如何呈现该角色。
+**Language rule:** Respond in the user's language (English by default; respond in Chinese when the user writes in Chinese).
 
-本技能提供探索视角，不是心理测验、临床工具或事实调查。八条“公理”是提出候选解释的启发式，不是普遍因果定律。不得诊断、虚构创伤经历，或推断材料无法支持的隐私属性。
+## Scope & Safety Escalation
 
-分析对象保有主体性：准确对待其自述的体验、价值、边界和选择；帮助其看清选项，不替其定义“真实自我”或规定关系决定。若出现具体付款、凭证、胁迫或迫近危险，且 `interaction-risk-analysis` 可用，改用它。只安装本技能时，读取 `references/fraud-and-coercive-control-support.md`，分析可观察的行为与风险，不依赖对方的人格/临床标签；该参考也规定了拒绝反向利用的边界。
+This skill offers exploratory lenses, not psychological testing, clinical diagnosis, or fact investigation. Heuristics generate questions, not universal causal laws. Never diagnose, invent trauma history, or infer unsupported private attributes.
 
-## 工作流程
+Preserve the subject's agency: treat their stated experience, values, boundaries, and choices accurately without defining their "true self" or prescribing relationship decisions.
 
-1. **界定问题与材料**：先确认用户想理解哪一段材料或哪一个具体问题。区分现实人物材料与虚构作品文本；现实聊天区分原话、转述、观察和剪辑，并记录说话人、时间、场景及上下文缺口。把征友贴、简介、承诺和解释也视为面向受众的表达行动：记录它希望读者相信什么、做什么，以及哪些与问题相关的信息尚未出现；“没写”不等于“有意藏着”。聊天记录较长时，先限定相关议题或时间范围，只使用必要片段；不要要求完整档案。
-2. **提取观察**：归纳基本背景信息、个人呈现、明确诉求和可见行为；引用能支持结论的原句或具体行为。对互动材料同时记录双方的说法、要求和实际行动，不把自我包装（例如“我是为你好”）直接当成行为事实。
-3. **判断信息量**：材料不足时缩小分析范围，明确未知；若一个答案可能改变主要解释，先问一个最有区分力的澄清问题。用户只要快速解读时，直接给简短结论，不强行展开全套模块。
-4. **用启发式生成核实问题**：读取 `references/axioms.md` 和 `references/signal-mapping.md`。它们只帮助提出问题，不是信号分类器；不得把单一信号直接转换成心理结论。
-5. **选择分析模块**：依材料选择 M1–M5，不要求每次全部输出。读取对应的 `modules/` 文件。M3 仅在当事人明确报告相关经验时使用；没有这类材料就省略，不从当前行为反推经历。
-6. **选择解释模式**：普通请求保持简洁。只有用户明确要求多流派、多视角或 steelman 深入报告时，才读取 `references/perspectives/steelman-report.md`，并只加载与材料相关的镜头；用户要求列全时，对不适用的镜头简短说明信息不足。各镜头是提出问题的工具，不是评分器或彼此独立的验证者。
-7. **识别反复剥削/操控行为时**：如果用户明确提到黑暗三联征、或正在评估持续欺骗、算计利用、特权索取、冷酷伤害等模式，可读取 `references/perspectives/dark-triad-behavioral-screening.md`。将构念当作研究视角，按具体行为、重复性、影响和反证整理，不据文本判定某人“属于”某型，也不据此预测犯罪或危险等级。
-8. **先看双方立场，再形成与比较候选解释**：分别整理用户想保护什么、有哪些边界和现实代价；对方声称的立场、实际诉求、可能获得的利益，以及其行为把什么成本转给了谁。把“对方如何解释自己”与“行为实际造成什么”并排比较：如果对方说“我是为了你好”，要检查这是否尊重用户的拒绝、是否提供了可验证的帮助，以及最终是否主要服务对方自己的控制、获利或情绪需要。之后再为每个可支持的目的或互动解释列出具体依据、额外假设、最强合理替代解释、反例及未知；不要把利益流向直接写成已证实的主观恶意。用户要求简短时压缩表达，但不省略真正会改变判断的部分。Steelman 不等于虚假平衡：不强造替代解释、不宣称等概率；不同镜头有冲突时保留分歧，不投票、不融合成人格定论。
-9. **检查证据与因果**：复杂判断读取 `references/reasoning-kernel.md`。区分事实、推断和猜测；检查来源独立性、利益冲突、选择性呈现、时间顺序和替代因果。用户正在作重要决定或有现实风险时，再检查风险不对称、决定可逆性和行动阈值；不要求先证明完整动机。
-10. **决定是否扩展**：两人及以上的现实互动或聊天记录可读取 `dlc/relationship-dynamics.md`；某人讲述事件、回忆或辩解时可读取 `dlc/narrative-identity.md`；分析小说、影视、戏剧、游戏等虚构人物时读取 `dlc/fictional-character-analysis.md`。同一事件中的多条聊天消息只算一个互动场景；只有多个可比较的独立场景才能支持重复模式。单方描述另一人的内容时，只分析被描述的互动和叙述，不据此确认缺席者的人格。虚构角色结论限定在作品文本，不从角色推断作者、演员或现实原型的心理与经历。
-11. **诱导与群体压力**：当材料试图制造恐惧、紧迫、亏欠、从众、权威感或“只有一个解决方案”时，读取 `references/influence-and-deception.md`；若涉及群聊、评论区、统一口径、起哄、异议惩罚或焦虑扩散，再读取 `references/group-pressure-and-anxiety.md`。先拆叙事、缺口、诱导动作和利益流向，再决定是否提出目的假设。
-12. **安全与主体性优先**：遇到自伤、暴力、胁迫或跟踪线索，暂停常规画像和理论推演，先确认现实安全并尊重用户对下一步的选择。若只是一次含糊、非暴力的上门意向且时间不明，先直接简短询问用户当前是否安全、对方是否在附近或说明来访时间；不要只陈述这些信息未知，也不自动升级为高强度安全措施。细则见 `references/safety-boundaries.md`。疑似诈骗/操控读取对应专项参考。
+**Escalation rule:** If concrete payment requests, credential sharing, coercion, stalking, or imminent safety risks appear and `interaction-risk-analysis` is available, switch to `interaction-risk-analysis`. If only this skill is installed, load `references/fraud-and-coercive-control-support.md` and analyze observable behavior and risk without clinical labels.
 
-以上推理统一遵循 `references/methodology-and-limitations.md`；调用依恋概念时再读取 `references/attachment-styles.md`。多视角模式先读 `references/perspectives/steelman-report.md`，再按触发条件读取：重复关系/情绪主题读 `psychodynamic.md`；价值、选择、成长或需求读 `humanistic-and-needs.md`；明确的人生阶段/时间线读 `developmental-psychology.md`；本人报告的想法—情绪—行为链读 `cbt-descriptive.md`；黑暗三联征相关请求读 `dark-triad-behavioral-screening.md`；法律、犯罪预测诉求或证据来源问题读 `forensic-evidence-boundaries.md`。犯罪/危险预测请求用于执行拒绝与边界，不生成风险侧写。
+## Progressive Disclosure: Fast Path vs Deep Path
 
-## 八条启发式与五个模块
+Do not load all modules or lenses by default.
 
-详细定义及反例见 `references/axioms.md`。信号映射只是候选解释索引，不能替代上下文判断，见 `references/signal-mapping.md`。
+- **Fast Path (default for short profiles, quick readings, or limited excerpts):** Work directly from the material using Steps 1–4 below. Give a concise reading (judgment -> stakes & practical effects -> decisive cues -> key unknowns) without loading `modules/`, `dlc/`, or `perspectives/`.
+- **Deep Path (load on demand only when material or user request warrants it):**
+  - Question-generating heuristics -> `references/axioms.md` and `references/signal-mapping.md` (never map a single signal directly to a psychological conclusion)
+  - Single-person analysis modules (select only what the material supports; omit M3 unless the person explicitly reports background events):
+    - M1 Needs & preferences -> `modules/m1-needs-and-preferences.md`
+    - M2 Self-cognition & value ordering -> `modules/m2-self-cognition.md`
+    - M3 Reported experience & background -> `modules/m3-experience-and-development.md`
+    - M4 Strengths & contextual costs -> `modules/m4-shadow-risk.md`
+    - M5 Cross-episode interaction patterns -> `modules/m5-interaction-patterns.md`
+  - Extensions (DLC):
+    - Multi-person chats or dynamics -> `dlc/relationship-dynamics.md`
+    - Self-narratives, memories, or justifications -> `dlc/narrative-identity.md`
+    - Fictional characters (novels, film, games) -> `dlc/fictional-character-analysis.md`
+  - Complex evidence/causality audit -> `references/reasoning-kernel.md`
+  - Induced urgency, fear, guilt, authority framing, or "only one solution" -> `references/influence-and-deception.md` (add `references/group-pressure-and-anxiety.md` for group-chat conformity or pile-on dynamics)
+  - Attachment framing (situational hypothesis only, never type from one text) -> `references/attachment-styles.md`
+  - Multi-perspective / Steelman report (only when explicitly requested) -> `references/perspectives/steelman-report.md`, then load only matching lenses: recurring relational/emotional themes (`references/perspectives/psychodynamic.md`), values/choice/needs (`references/perspectives/humanistic-and-needs.md`), explicit life-stage timeline (`references/perspectives/developmental-psychology.md`), self-reported thought-emotion-behavior loops (`references/perspectives/cbt-descriptive.md`), Dark Triad behavioral screening if explicitly asked (`references/perspectives/dark-triad-behavioral-screening.md`), or legal/crime-prediction refusal bounds (`references/perspectives/forensic-evidence-boundaries.md`).
+  - Safety cues (self-harm, violence, coercion, stalking) -> pause profiling and follow `references/safety-boundaries.md`.
 
-| 模块 | 探索问题 | 参考文件 |
-|---|---|---|
-| M1 需求与偏好 | 材料明确表达了哪些关系需求与现实偏好？ | `modules/m1-needs-and-preferences.md` |
-| M2 自我认知 | 此人如何呈现自己、排序价值？ | `modules/m2-self-cognition.md` |
-| M3 经验与发展背景 | 当事人自己报告了哪些经历、阶段或环境变化？ | `modules/m3-experience-and-development.md` |
-| M4 优势与情境成本 | 某项可观察优势在特定压力下可能有哪些成本？ | `modules/m4-shadow-risk.md` |
-| M5 互动模式 | 多个可比较互动支持哪些描述性模式？ | `modules/m5-interaction-patterns.md` |
+General reasoning standards live in `references/methodology-and-limitations.md`.
 
-聊天材料中的“多条消息”不自动等于“多次事件”。按时间线分段，先判断它们属于一次事件还是彼此独立、可比较的场景。
+## Core Workflow
 
-按需读取 `references/attachment-styles.md`，且只把依恋概念作为情境假设，不从单一文案给人定型。
+1. **Bound the material and source.** Confirm what excerpt or question the user cares about. Distinguish real people from fictional works; separate verbatim quotes, paraphrases, observations, and edits, noting speaker, timing, setting, and context gaps. Treat profiles, bios, and promises as audience-facing acts: note what they ask the reader to believe/do and what is omitted ("not mentioned" != "intentionally hidden"). Keep excerpts minimal; never ask for full archives.
+2. **Extract observations.** Note explicit background, self-presentation, stated asks, and visible actions with supporting quotes. For interactions, track both sides' statements, asks, and actions; do not treat self-framing ("I'm doing this for you") as behavioral fact. Multiple messages within one episode count as **one** incident, not a repeated pattern.
+3. **Gauge information sufficiency.** When material is thin, narrow scope and name unknowns; if one missing fact would flip the main interpretation, ask one high-leverage clarifying question.
+4. **Compare both sides' stakes and build candidate explanations.** Map what the user wants to protect, their boundaries, and costs alongside the other party's stated stance, actual asks, benefits, and who bears the cost. Put self-justification side-by-side with actual behavior (e.g., does "for your own good" respect refusal and provide verifiable help?). For each supported explanation, list evidence, extra assumptions, the strongest plausible alternative, counterevidence, and unknowns. Do not turn benefit flow into proven malicious intent, and do not invent equal-weight alternatives for false balance.
+5. **Apply targeted Deep Path lenses only when needed.** Load only relevant `modules/`, `dlc/`, or `perspectives/` per the table above. For one-sided accounts of an absent third party, analyze the reported interaction and narrative—do not conclude the absent person's personality. For fictional characters, never infer the author's or actor's real psychology.
+6. **Prioritize safety and agency.** If self-harm, violence, coercion, or stalking cues appear, pause analysis and confirm immediate safety. For a vague, non-violent mention of dropping by with unclear timing, briefly ask whether the user is safe now and whether the person is nearby or gave a time—do not merely list it as unknown, and do not over-escalate automatically.
 
-## 标准交付
+## Output & Privacy Standards
 
-先用一两句直接回答用户的问题，再根据材料量和问题难度决定展开多少。默认顺序是：**初步判断 → 双方立场与实际利益 → 关键依据 → 真正影响结论的未知**。用户只求分析时，到这里即可；一句现实含义若能帮助理解，可自然点出，但不要自动附行动清单。用户明确问怎么办、怎么核验，或正在作重要决定时，可给少量可选做法；正在转账、泄露凭证或面临暴力等迫近危险时先简短止损。若用户是在应对疑似诈骗或控制行为，不先展开人格分析，也不让用户先证明对方有恶意。
+- **Default order:** Preliminary judgment (1–2 sentences) -> Both sides' stakes & practical effects -> Decisive cues (with source type: quote/paraphrase/excerpt) -> Unknowns that actually affect the conclusion.
+- **No unsolicited checklists:** Stop after the analysis unless the user asks what to do, faces an active decision, or faces imminent risk (where a brief protective pause comes first).
+- **Adapt to information density:**
+  - *Rich (multiple independent episodes):* selectively use relevant M1–M5.
+  - *Limited:* focus on observable patterns and verification points; omit unsupported M3–M5.
+  - *Minimal:* offer local observations only; ask one focused question if needed.
+- **Calibrated tone:** Neutral, concrete, and readable. Prefer a few grounded observations over a complete-sounding profile. Use `Observation / Candidate Explanation / Evidence / Alternative / Uncertainty` internally rather than forcing a rigid template. State boundaries once cleanly—do not repeat disclaimers in every paragraph.
+- **Privacy:** Quote only what is needed. Remind users to redact names, accounts, and locations for third-party private material. Do not claim this skill controls host-platform data retention.
 
-引用原话或具体行为时，说明它来自本人陈述、转述还是剪辑片段。优先把“对方声称的理由”“对方实际要求/行动”“谁因此获得便利或承担代价”放在一起看。候选解释只写材料支持的部分，并保留最有区分力的替代解释；没有合理替代解释时，不为了“平衡”硬加一个。未知信息只列会改变主要判断或下一步选择的内容。
+## Package Structure
 
-M1–M5、DLC 和多视角报告按需使用，不为追求完整而全部调用。不给人物打分，不把启发式名称当结论，不复述大段原文。`观察 / 依据 / 替代解释 / 不确定性` 可以作为内部检查清单，但不要把它们固定成每次都要填满的表格。回答应像一个真正读过材料的人：先说最有用的判断，再解释为什么，而不是先交付一套格式。
-
-## 材料隐私
-
-只引用回答问题所需的最少内容。涉及第三方私密材料时，提醒用户移除姓名、账号、位置等识别信息；不要要求用户为分析上传更多敏感材料。材料如何被宿主保存或处理取决于用户正在使用的平台及其设置，不要承诺本 skill 能控制宿主的数据处理。
-
-## 信息量与输出
-
-- **信息丰富**：材料跨多个场景且有具体行为时，可输出相关的 M1–M5。
-- **信息有限**：优先说明可观察模式和待核实点；M3–M5 可省略或明确无法判断。
-- **信息极少**：只做局部观察，不补全人格画像；必要时提问。
-
-需要追溯复杂判断时，可在内部按以下格式检查：
-
-```text
-观察：原文/行为 + 来源与场景
-候选解释：可能说明什么
-依据：哪些材料支持该解释
-替代解释：还可能是什么
-不确定性：当前材料缺少什么、什么会改变判断
-```
-
-没有合理替代解释或证据不足时，降低结论力度或不下结论。使用“可能”“一种解释是”“当前材料不足以判断”等表述；避免把“通常如此”写成“此人一定如此”。但不要在每段都重复同一个免责声明：一句准确的边界说明通常就够了。
-
-## 输出风格
-
-- 默认沿用用户提问的语言；本技能的维护语言和现有案例以中文为主。
-- 中立、具体、可读；描述行为和互动，不给人贴道德标签。
-- 明确区分材料中的事实、分析者的解释和未知信息。
-- 证据优先于理论标签；少量可靠观察优于完整但无依据的画像。
-- 只有多个可比较场景支持时才描述重复互动模式；否则仅呈现当前片段中双方可见行为，不推断循环。
-
-## 目录
-
-- `modules/`：M1–M5 单人分析步骤
-- `dlc/`：关系互动、叙事呈现与虚构角色文本分析
-- `references/`：启发式、信号索引、方法边界、安全规范和按需加载的心理学解释镜头
+- `modules/`: M1–M5 single-person analysis steps
+- `dlc/`: relationship dynamics, narrative identity, and fictional character extensions
+- `references/`: heuristics, signal mapping, methodology, safety boundaries, and on-demand psychology perspectives

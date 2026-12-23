@@ -17,9 +17,9 @@ When a conversation feels off but you cannot explain why, or you want to underst
 
 Each skill's description names the other skill when a task crosses that boundary. Both can address concerning relationship interactions. If someone is pressuring you for money or credentials, threatening you, or controlling your choices, address immediate financial and personal safety first. Neither Skill diagnoses a person, establishes a crime or hidden motive, or decides a relationship for you.
 
-By default, the Skills explain the person or interaction rather than append a checklist of advice. They discuss options when you ask what to do or face an important decision; imminent payment, credential, or physical danger calls for a brief protective warning first. Missing details alone do not prove intentional concealment, and subjective motives are not assigned precise probabilities without reliable reference data.
+By default, the Skills explain the person or interaction rather than append a checklist of advice. They follow a progressive-disclosure design (a lightweight Fast Path for short excerpts, loading `references/`, `modules/`, `dlc/`, and optional psychology lenses only on demand) and respond in the user's language (English by default; Chinese when you write in Chinese). They discuss options when you ask what to do or face an important decision; imminent payment, credential, or physical danger calls for a brief protective warning first. Missing details alone do not prove intentional concealment, and subjective motives are not assigned precise probabilities without reliable reference data.
 
-[Synthetic scenario demos](docs/demos/README.md) · [Acceptance cases](evals/interaction-risk-cases.json) · [Contributing](CONTRIBUTING.md) · [MIT License](LICENSE)
+[Synthetic scenario demos](docs/demos/README.md) · [Acceptance cases](evals/interaction-risk-cases.json) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [MIT License](LICENSE)
 
 ## See an example
 

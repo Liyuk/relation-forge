@@ -235,6 +235,7 @@ def local_link_target(target: str) -> str | None:
 
 def check_package_links(errors: list[str], root: Path = REPO_ROOT) -> None:
     """Fail when a skill package links to a file outside its own directory."""
+    root = root.resolve()
     for skill_name in SKILL_NAMES:
         skill_dir = (root / "skills" / skill_name).resolve()
         if not skill_dir.is_dir():

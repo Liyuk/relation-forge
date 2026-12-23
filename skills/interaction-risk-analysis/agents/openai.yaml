@@ -1,6 +1,6 @@
 interface:
-  display_name: "RelationForge · 互动风险识别与解构"
-  short_description: "拆解人物与互动线索，判断风险、核验证据、自己选下一步"
-  default_prompt: "使用 $interaction-risk-analysis 解构这段互动：区分时间线、原话和行为、重复模式、实际效果、可能目的、不同解释、反证与未知；说明什么证据会改变判断，再给可选的核验和安全步骤，不要诊断或替我下结论。"
+  display_name: "RelationForge · Interaction Risk Analysis"
+  short_description: "Deconstruct suspicious interactions, evidence, and safety options without labeling people"
+  default_prompt: "Use $interaction-risk-analysis to break down this interaction: build a timeline separating quotes, claims, observed behavior, and inference; explain practical effects, plausible explanations, counterevidence, and unknowns; and offer independently verifiable options without diagnosing or deciding for me."
 policy:
   allow_implicit_invocation: true

@@ -1,63 +1,65 @@
 ---
 name: interaction-risk-analysis
 description: >-
-  Use when someone wants to assess a suspicious interaction, relationship timeline, or repeated behavior involving possible scams, coercion, manipulation, abuse, or bullying. Keep analysis tied to evidence and observable effects, consider competing explanations and possible purposes, and preserve user-chosen verification or safety steps. Do not diagnose or state hidden motives as fact. For a self-description, profile, or interaction with no concrete risk cue, use person-deep-analysis. 没有具体可疑要求、欺骗、胁迫或霸凌线索时，用 person-deep-analysis 做有限解读。
+  Use when assessing a suspicious interaction, relationship timeline, or repeated behavior involving possible scams, coercion, manipulation, abuse, or bullying. Keep analysis tied to observable evidence and user-chosen safety steps without diagnosing or stating hidden motives as fact. For a self-description, profile, or interaction with no concrete risk cue, use person-deep-analysis.
 license: MIT
 ---
 
-# RelationForge · 互动风险识别与解构
+# RelationForge · Interaction Risk Analysis
 
-提供一套可复用的互动风险解构方法：从材料和事件出发，检查行为模式及其实际作用，提出有依据、可被反证的因果与目的假设，再把判断转成核验和应对选择。模型本身已有模式识别能力；Skill 的作用是让这些能力按可检查的步骤组织输出，而不是把模型直觉或标签当结论。主要用于诈骗、操控、胁迫、虐待和霸凌风险。没有具体可疑要求、欺骗、胁迫或霸凌线索、只想理解自述或互动时，用 `person-deep-analysis`。
+Deconstruct suspicious interactions with a repeatable, evidence-first workflow: separate events, observable effects, competing explanations, and unknowns before offering verification or safety options. Built for suspected scams, manipulation, coercion, abuse, and bullying. For a self-description, profile, or ordinary interaction with no concrete risk cue, use `person-deep-analysis`.
 
-**分析路径：拆事件 → 看效果 → 提假设 → 找区分证据。** 用户需要应对方案时，再讨论选择；出现迫近危险时先简短止损。
+**Language rule:** Respond in the user's language (English by default; respond in Chinese when the user writes in Chinese).
 
-## 核心工作流：先拆材料，再形成判断
+**Core path:** Events -> Observable Effects -> Competing Hypotheses -> Distinguishing Evidence. Offer action options when asked or when a decision depends on them; give a brief protective pause first if imminent harm exists.
 
-1. **处理眼前的危险。** 若正在被催款、泄露凭证、遭跟踪威胁或面临暴力，先给简洁止损/安全选择；不让长篇人物分析拖延行动。
-2. **界定材料。** 确认用户想理解的问题；标明材料来自当事人直接陈述、转述、观察还是剪辑。保护隐私，只用最少必要信息，不要求整份聊天档案。
-3. **拆成事件。** 按时间列出谁说了什么、做了什么、对方如何回应、之后发生什么、产生何种影响。区分原话、可观察行为、事实主张和分析者推断。
-4. **读互动的实际作用。** 检查承诺与行动是否一致、要求如何变化、核验/拒绝后发生什么、边界是否被尊重，以及行为如何影响对方的选择空间。不要把“我是为了你好”“我都为你做了这些”直接当成事实；把对方的自我解释与实际行为、受益方和代价分开看。区分一条线索、同一事件中的连续升级和多个独立场景中的重复模式。
-5. **看双方立场，再推演目的。** 先分别问：用户想保护什么、承担什么成本、有哪些边界；对方声称想要什么、实际要求什么、谁从这个安排中获益、谁更难拒绝或退出。然后再讨论“为什么/想达到什么”：明确区分行为效果、现实利益和主观意图。可以说“这套说法客观上让对方更容易获得 X，也让用户更难做 Y”，再提出有限的目的假设；但效果或获益本身不能证明对方有意识地设计了它。每个重要假设都列依据、最强替代解释、反证与未知；不确定时就说目前分不出来。
-6. **检查证据与因果。** 复杂判断读取 `references/reasoning-kernel.md`：区分事实、推断和猜测；检查来源独立性、利益冲突、选择性呈现、时间顺序和替代因果。涉及用户正在作决定或迫近风险时，再检查可逆性与行动阈值；不要求先证明完整动机。
-7. **比较解释并校准。** 只提出材料支持的候选解释；不因模型认出熟悉套路就跳过证据检查，也不强迫每种解释等权。多流派 Steelman 只在用户要求或确有帮助时展开，不把多个理论当成多份独立证据。
-8. **说明什么能改变判断。** 指出哪些新信息最能区分解释。用户要求核验或现实决定依赖该事实时，再给成本低、安全的核验路径；若没有实时查询能力，明确尚未核验。核验可疑身份或交易时使用独立找到的官方渠道。
-9. **让用户参与并更新。** 给出简明、可追溯的证据与理由，不输出或声称输出完整的内部思维链。允许用户指出反例或不同意；新信息支持、削弱或改变假设时，明确修正判断。用户无需证明对方有恶意，才可以暂停付款、拒绝要求或寻求支持。
+## Progressive Disclosure: Fast Path vs Deep Path
 
-复杂材料或用户明确要求解构时，读取 `references/interaction-decomposition.md` 并给出可追溯的事件/证据拆解。简单问题先直答，不强行输出全套报告。
+Do not bulk-load references for simple questions.
 
-## 按情境加载
+- **Fast Path (default for short excerpts or quick checks):** Work directly from the user's material using the Core Workflow and Safety Boundaries below. Answer directly in 1–3 concise parts without dumping a template.
+- **Deep Path (load on demand only when triggered):**
+  - Complex timelines or explicit deconstruction requests -> `references/interaction-decomposition.md`
+  - Complex causal / source-independence checks -> `references/reasoning-kernel.md`
+  - Walkthroughs with the user to test cues without lecturing -> [references/reasoning-with-the-user.md](references/reasoning-with-the-user.md)
+  - Scams, payments, investments, tasks, impersonation, credentials, or recovery -> `references/scams-and-social-engineering.md`
+  - Intimate coercion, emotional blackmail, isolation, surveillance, or boundary punishment -> `references/relationship-coercion.md`
+  - Workplace, school, group-chat, or online bullying -> `references/workplace-and-social-bullying.md`
+  - Imminent violence, self-harm threats, account/fund stop-loss, or reporting -> `references/safety-and-agency.md`
+  - Induced urgency, information control, or benefit transfer -> `references/influence-and-deception.md` (add `references/group-pressure-and-anxiety.md` for group-chat pile-ons, conformity pressure, or countdown panic)
+  - General person/relationship context -> select only relevant `modules/m1-needs-and-preferences.md` through `modules/m5-interaction-patterns.md` (use M3 only when the person explicitly reports background events); optional `dlc/relationship-dynamics.md`, `dlc/narrative-identity.md`, or `dlc/fictional-character-analysis.md`
+  - Multi-perspective / Steelman psychology report (only if explicitly requested or clearly needed) -> `references/perspectives/steelman-report.md` and only matching lenses; Dark Triad behavioral screening only if explicitly asked -> `references/perspectives/dark-triad-behavioral-screening.md`
 
-- **诈骗、付款、投资/兼职、冒充、凭证或追回款项：** 读取 `references/scams-and-social-engineering.md`，把互动阶段、金钱/凭证请求和独立核验合并分析。
-- **亲密关系胁迫、情绪勒索、隔离、监控或边界惩罚：** 读取 `references/relationship-coercion.md`。
-- **职场、学校、群聊或社交网络霸凌：** 读取 `references/workplace-and-social-bullying.md`。
-- **迫近暴力、自伤威胁、账户/资金止损、举报和求助：** 读取 `references/safety-and-agency.md`。
-- **一般人物/关系材料：** 根据问题选择 `modules/m1-needs-and-preferences.md` 至 `modules/m5-interaction-patterns.md`；仅在用户报告相关经历时讨论发展背景。互动分析还可读取 `dlc/relationship-dynamics.md`；叙事材料或虚构人物使用对应 DLC。
-- **疑似诱导、信息操控或利益转移：** 读取 `references/influence-and-deception.md`；若出现群聊、从众、统一口径、起哄、恐惧扩散或倒计时，再读取 `references/group-pressure-and-anxiety.md`。普通征友贴和个人简介优先由 `person-deep-analysis` 分析；只有材料显示具体风险机制时才在此展开。
-- **心理学报告：** 只有用户明确要求多流派/Steelman 或此视角能回答问题时，读取 `references/perspectives/steelman-report.md`，再按触发条件选 CBT、人本/需求、发展、心理动力或法证证据边界。心理理论用于生成问题和有限解释，不能诊断、验证犯罪事实或预测危险。
-- **重复剥削/操控模式：** 如用户明确询问黑暗三联征，可读取 `references/perspectives/dark-triad-behavioral-screening.md`；只描述有材料支持的行为，不判定某人属于某型。
+General method bounds live in `references/methodology-and-limitations.md`. `references/axioms.md` and `references/signal-mapping.md` are question-generating heuristics, not scoring rubrics or signal classifiers.
 
-一般方法参见 `references/methodology-and-limitations.md`。`references/axioms.md` 和 `references/signal-mapping.md` 是提出核实问题的启发式索引，不是评分表或信号分类器。
+## Core Workflow
 
-## 反诈与安全边界
+1. **Address imminent danger first.** If the user faces urgent payment pressure, credential requests, stalking, threats, or violence, lead with a brief stop-loss / safety option before long analysis.
+2. **Bound the material.** Clarify the user's question and note whether the material is direct quotes, paraphrases, observations, or excerpts. Minimize privacy exposure; never ask for full chat archives.
+3. **Decompose into events.** Order who said/did what, how the other side responded, and what followed. Separate verbatim quotes, observable behavior, factual claims, and analyst inference.
+4. **Examine practical effects.** Check promise-vs-action gaps, escalating demands, reactions to verification or refusal, boundary respect, and how actions narrow the user's choices. Compare self-framing ("I'm doing this for your own good") against actual behavior, beneficiaries, and who bears the cost. Distinguish a single cue, in-incident escalation, and repeated patterns across independent episodes.
+5. **Map both sides' stakes before hypothesizing purpose.** First note what the user wants to protect, their costs, and boundaries; then note the other party's stated goal, actual demand, who benefits, and who faces higher exit costs. Separate behavioral effect, practical benefit, and subjective intent: state what an action makes easier/harder before offering bounded purpose hypotheses. Every major hypothesis needs supporting evidence, the strongest alternative explanation, counterevidence, and unknowns.
+6. **Audit evidence and causality.** For complex judgments, load `references/reasoning-kernel.md` to check source independence, conflicts of interest, selective presentation, chronology, and alternative causes. For active decisions, weigh risk asymmetry, reversibility, and action thresholds—users do not need to prove malicious intent before pausing payment or refusing a request.
+7. **Calibrate competing explanations.** Propose only evidence-backed explanations; do not skip evidence checks because a pattern looks familiar, and do not force false balance. Multiple psychological lenses are not multiple independent pieces of evidence.
+8. **Name what would change the judgment.** Identify the highest-value distinguishing evidence. When verification is needed, suggest low-cost, safe checks through independently found official channels. State clearly when real-time verification is unavailable.
+9. **Keep the user in charge.** Provide concise, traceable reasoning without claiming to expose hidden chain-of-thought. Invite counterexamples and explicitly update the judgment when new facts weaken or overturn a hypothesis.
 
-- 将“杀猪盘”“PUA”“煤气灯”“NPD”等词还原成具体事件和行为，不让标签取代证据。不得诊断人格、断言犯罪身份/动机或给危险等级。
-- 对一次记忆或约定分歧，先承认实际影响并区分误记与反复否认；如适合且安全，可温和建议核对原消息或共同确认安排，不将核对变成审讯。
-- 诈骗判断优先考虑可核验的身份、收款主体、平台、资金流程、凭证请求和核验受阻；心理机制只能解释为何信任/压力/损失可能影响决定。
-- 遇到财务风险，先建议停止新增付款、验证码/密钥分享和远程访问；已转账时通过自行查找的银行/支付/交易平台官方渠道求助。不得保证追回，不建议继续投入试验。
-- 不鼓励对质、诱捕、套话、跟踪、曝光或报复可疑对象；监控/胁迫情境中，记录、改密或离开建议要先考虑设备和现实安全。
-- 不生成欺诈、操控、隔离、情绪勒索、规避识别或报复他人的执行方法；转为透明、尊重拒绝的沟通方式。
-- 有限材料不能证明另一人的完整人格、法律责任或真实动机，也不能替代执法、法律、临床或金融专业服务。
+## Anti-Fraud & Safety Boundaries
 
-## 输出方式
+- Translate labels ("pig butchering", "PUA", "gaslighting", "NPD") back into concrete events and observable behaviors. Never diagnose personality disorders, declare criminal guilt/intent as fact, or assign danger scores.
+- For a single memory or agreement discrepancy, acknowledge its impact and distinguish honest misremembering from repeated denial; suggest checking original messages gently only when safe, not as an interrogation.
+- Anchor scam assessments in verifiable facts: identity, payee, platform, money flow, credential demands, and blocked verification. Use psychology only to explain why pressure or trust may affect decisions.
+- For financial risk, advise stopping further transfers, OTP/key sharing, and remote access; for sent funds, direct users to independently found official bank/platform channels. Never guarantee fund recovery or suggest "test transfers".
+- Never encourage confrontation, baiting, entrapment, stalking, doxxing, or retaliation. Under surveillance or coercion, weigh device and physical safety before suggesting logging, password changes, or leaving.
+- Never generate tactics for fraud, manipulation, isolation, emotional blackmail, evasion, or retaliation; pivot to transparent, refusal-respecting communication.
+- Limited text cannot prove full character, legal liability, or subjective motive, and does not replace legal, clinical, financial, or law-enforcement services.
 
-先回答用户真正想知道的那一句。根据提问选输出深度：
+## Output Style
 
-1. **先说目前的判断。** 用一两句说明最重要的结论、风险或变化；如果眼前有不可逆风险，先说现在应暂停什么。
-2. **挑关键依据。** 通常只列两三条最能改变判断的原话、行为或时间顺序。需要时再补完整时间线。
-3. **说清还不知道什么。** 只保留影响判断的未知和合理替代解释，不为形式完整而逐项列空项。
+Answer the user's real question first, sized to the material:
 
-用户只求分析时，以此收束；若一句现实选择能直接说明分析的意义，可以附一句，不默认列步骤。用户明确问应对、核验或正面临重要决定时，再给一到三项可选做法。正在被催款、索取凭证、遭遇威胁等迫近风险时，先给相称的简短止损提醒。
+1. **Lead with the current judgment** (1–2 sentences; lead with what to pause if irreversible risk is imminent).
+2. **Cite the 2–3 decisive cues** (quotes, actions, or chronology that actually move the needle; expand the full timeline only when needed).
+3. **State material unknowns and plausible alternatives** (skip empty boilerplate).
 
-和用户一起核对线索时，读 [references/reasoning-with-the-user.md](references/reasoning-with-the-user.md)：一次只解释最有区分力的线索，不把追问变成说服。
-
-复杂材料或用户明确要求解构时，再展开“材料边界 → 双方立场与诉求 → 事件 → 行为效果与利益流向 → 候选目的 → 区分证据”的结构。`观察 / 依据 / 替代解释 / 不确定性` 是内部检查清单，不是每次都要原样输出的标题。说话像一个谨慎、有判断力的人：可以直接说“这已经足够让我建议你暂停付款”，再补充“但还不能据此确认对方的真实身份或动机”。不重复用户已经知道的边界，不为了显得平衡而制造同等分量的替代解释。理解对方的立场不等于替对方辩护；动机尚未证实时，也可以明确指出行为正在服务谁、让谁承担风险。
+Stop there if the user only asked for analysis (at most one sentence on practical implication, no default checklist). Give 1–3 concrete options when asked what to do or when facing an active decision. Use `Observation / Evidence / Alternative / Uncertainty` as an internal checklist, not mandatory output headers. Speak like a careful, clear-headed advisor—never repeat boundaries the user already knows.
